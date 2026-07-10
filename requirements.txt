@@ -1,0 +1,25 @@
+# GLM Captcha OCR 服务依赖
+# 安装: pip install -r requirements.txt
+
+# 引擎 A: ddddocr（快速小模型）
+ddddocr>=1.5.0
+
+# 引擎 B: PaddleOCR 完整套件（中文精度高，启动慢但懒加载不影响）
+paddlepaddle>=2.6.0,<3.0
+paddleocr>=2.7.0,<3.0
+numpy<2.0      # 兼容 imgaug (PaddleOCR 2.x 依赖) - 不要升级到 numpy 2.x
+
+# Web 服务
+fastapi>=0.110.0
+uvicorn>=0.27.0
+
+# 图像
+pillow>=10.0.0
+opencv-python-headless>=4.6.0
+
+# 请求校验
+pydantic>=2.0.0
+
+# PaddleOCR 模型路径配置
+# 默认会自动下载 mobile 中文模型到 %USERPROFILE%\.paddleocr\whl\
+# server 模型需手动下载到 %USERPROFILE%\.paddleocr\whl_server\
